@@ -109,3 +109,75 @@ export async function runAgent(
   if (!response.ok) throw new Error("Failed to run agent");
   return response.json();
 }
+
+export type Approval = {
+  id: string;
+  run_id: string;
+  action_type: string;
+  action_payload: Record<string, unknown>;
+  status: string;
+  requested_by: string;
+  decided_by: string | null;
+  decision_note: string;
+  created_at: string;
+};
+
+export type KnowledgeHit = {
+  doc_id: string;
+  title: string;
+  excerpt: string;
+  path: string;
+  score: number;
+  citation: string;
+};
+
+export async function fetchApprovals(token: string): Promise<Approval[]> {
+  const response = await fetch(`${API_URL}/api/v1/approvals`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) throw new Error("Failed to load approvals");
+  return response.json();
+}
+
+export async function decideApproval(
+  token: string,
+  approvalId: string,
+  approve: boolean,
+  note = "",
+): Promise<Approval> {
+  const response = await fetch(`${API_URL}/api/v1/approvals/${approvalId}/decide`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ approve, note }),
+  });
+  if (!response.ok) throw new Error("Failed to decide approval");
+  return response.json();
+}
+
+export async function searchKnowledge(token: string, q: string): Promise<KnowledgeHit[]> {
+  const response = await fetch(
+    `${API_URL}/api/v1/knowledge/search?q=${encodeURIComponent(q)}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (!response.ok) throw new Error("Knowledge search failed");
+  return response.json();
+}
+
+export async function runWeeklyItHealth(
+  token: string,
+  prompt: string,
+): Promise<Record<string, unknown>> {
+  const response = await fetch(`${API_URL}/api/v1/orchestration/weekly-it-health`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ prompt }),
+  });
+  if (!response.ok) throw new Error("Orchestration failed");
+  return response.json();
+}

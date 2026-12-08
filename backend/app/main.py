@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import agents, approvals, auth, orchestration
+from app.api import agents, approvals, auth, knowledge, orchestration
 from app.core.config import get_settings
 from app.db.seed import seed_demo_data
 from app.db.session import Base, engine
@@ -43,6 +43,7 @@ def create_app() -> FastAPI:
     application.include_router(auth.router, prefix="/api/v1")
     application.include_router(agents.router, prefix="/api/v1")
     application.include_router(approvals.router, prefix="/api/v1")
+    application.include_router(knowledge.router, prefix="/api/v1")
     application.include_router(orchestration.router, prefix="/api/v1")
 
     @application.get("/health")

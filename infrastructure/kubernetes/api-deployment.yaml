@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentsphere-api
+  namespace: agentsphere
+  labels:
+    app: agentsphere-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentsphere-api
+  template:
+    metadata:
+      labels:
+        app: agentsphere-api
+    spec:
+      containers:
+        - name: api
+          image: agentsphere-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENV
+              value: development
+            - name: DATABASE_URL
+              value: sqlite+aiosqlite:///./agentsphere.dev.db
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: agentsphere-secrets
+                  key: jwt-secret
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentsphere-api
+  namespace: agentsphere
+spec:
+  selector:
+    app: agentsphere-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agentsphere-api-allow-frontend
+  namespace: agentsphere
+spec:
+  podSelector:
+    matchLabels:
+      app: agentsphere-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: agentsphere-frontend
+      ports:
+        - protocol: TCP
+          port: 8000

@@ -1,10 +1,8 @@
 """Genuine custom MCP server with narrowly scoped enterprise tools."""
 
-from __future__ import annotations
-
 import json
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Optional
 
 from mcp.server.fastmcp import FastMCP
 
@@ -103,7 +101,7 @@ def get_application_health(application_id: str) -> str:
 
 
 @mcp.tool()
-def get_open_incidents(application_id: str | None = None) -> str:
+def get_open_incidents(application_id: Optional[str] = None) -> str:
     """Retrieve open incidents, optionally filtered by application."""
     _audit("get_open_incidents", {"application_id": application_id})
     items = INCIDENTS

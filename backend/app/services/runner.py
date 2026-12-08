@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.agent import Agent, AgentRun, ApprovalDecision
 from app.services.audit import record_audit
 from app.services.llm import get_llm_provider
+from app.services.rag import retrieve
 
 
 WRITE_TOOLS = {
@@ -104,7 +105,31 @@ async def execute_agent_run(
                 }
             )
 
-        result = await provider.complete(run.input_prompt, system=system, model=agent.model)
+        citations = retrieve(run.input_prompt, limit=3)
+        for citation in citations:
+            sources.append(
+                {
+                    "tool": "rag_retrieve",
+                    "label": citation.title,
+                    "citation": citation.as_dict()["citation"],
+                    "excerpt": citation.excerpt,
+                    "path": citation.path,
+                    "score": citation.score,
+                }
+            )
+        events.append(
+            {
+                "type": "rag_retrieved",
+                "at": datetime.now(UTC).isoformat(),
+                "summary": f"Retrieved {len(citations)} knowledge citations",
+            }
+        )
+
+        grounded = (
+            f"{run.input_prompt}\n\nCite these sources:\n"
+            + "\n".join(f"- {c.title}: {c.excerpt}" for c in citations)
+        )
+        result = await provider.complete(grounded, system=system, model=agent.model)
         events.append(
             {
                 "type": "model_completed",

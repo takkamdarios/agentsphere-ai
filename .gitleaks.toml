@@ -1,0 +1,16 @@
+title = "AgentSphere allowlist"
+
+[allowlist]
+description = "Allow synthetic/test secrets that are not production credentials"
+paths = [
+  '''backend/tests/.*''',
+  '''\.env\.example$''',
+  '''frontend/\.env\.example$''',
+]
+regexes = [
+  '''ci-test-secret-with-enough-length-32b''',
+  '''ChangeMeAdmin123!''',
+  '''ChangeMeUser123!''',
+  '''ChangeMeReviewer123!''',
+  '''ChangeMeCreator123!''',
+]

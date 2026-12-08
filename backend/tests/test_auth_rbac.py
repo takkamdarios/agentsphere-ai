@@ -13,6 +13,7 @@ from app.models.user import User
 @pytest.fixture
 async def client(tmp_path, monkeypatch):
     monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.setenv("JWT_SECRET", "ci-test-secret-with-enough-length-32b")
     monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path / 'test.db'}")
 
     from app.core.config import get_settings
