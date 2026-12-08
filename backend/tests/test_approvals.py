@@ -14,7 +14,7 @@ from app.models.user import User
 @pytest.fixture
 async def client(tmp_path, monkeypatch):
     monkeypatch.setenv("APP_ENV", "test")
-    monkeypatch.setenv("JWT_SECRET", "test-secret")
+    monkeypatch.setenv("JWT_SECRET", "ci-test-secret-with-enough-length-32b")
     from app.core.config import get_settings
 
     get_settings.cache_clear()
