@@ -14,16 +14,25 @@ export default function DashboardPage() {
   useEffect(() => {
     const token = localStorage.getItem("agentsphere_token");
     if (!token) {
-      setError("Not signed in. Use the login page first.");
+      queueMicrotask(() => setError("Not signed in. Use the login page first."));
       return;
     }
+    let cancelled = false;
     Promise.all([fetchMe(token), fetchStats(token), fetchAgents(token)])
       .then(([me, dashboard, list]) => {
+        if (cancelled) return;
         setUser(me);
         setStats(dashboard);
         setAgents(list);
       })
-      .catch(() => setError("Unable to load dashboard. Is the API running on :8000?"));
+      .catch(() => {
+        if (!cancelled) {
+          setError("Unable to load dashboard. Is the API running on :8000?");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
