@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="AgentSphere AI brand mark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#1a2438"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" fill="url(#bg)"/>
+  <rect x="48" y="70" width="64" height="64" rx="16" fill="#6d28d9"/>
+  <circle cx="80" cy="102" r="14" fill="#ffffff"/>
+  <path d="M68 118h24" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <text x="140" y="112" fill="#ffffff" font-family="Georgia, serif" font-size="44">AgentSphere AI</text>
+  <text x="140" y="148" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="20">Governed enterprise agent orchestration</text>
+</svg>

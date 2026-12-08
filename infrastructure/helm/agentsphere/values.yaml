@@ -1,0 +1,15 @@
+replicaCount: 1
+image:
+  api: agentsphere-api:local
+  frontend: agentsphere-frontend:local
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+ingress:
+  enabled: false
+networkPolicy:
+  enabled: true

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentsphere-mcp-server"
+version = "0.1.0"
+description = "Narrowly scoped MCP tools for AgentSphere AI"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp==1.1.3",
+  "pydantic==2.10.4",
+]
+
+[project.scripts]
+agentsphere-mcp = "agentsphere_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

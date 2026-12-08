@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+credentials/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Build / cache
+.next/
+out/
+.turbo/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+htmlcov/
+
+# Runtime / local data
+*.db
+*.sqlite3
+data/local/
+uploads/
+tmp/
+logs/
+*.log
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+*.tfvars
+!*.tfvars.example
+
+# Kubernetes local
+kubeconfig*
+*.kubeconfig
+
+# Containers / large artifacts
+*.tar
+*.tar.gz
+datasets/raw/
+datasets/restricted/
+knowledge-base/restricted/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Generated
+*.pyc
+.coverage
+.DS_Store
+
+# Private local config (never publish)
+.private/
+publishing/
