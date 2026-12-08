@@ -1,32 +1,32 @@
 # TASKS — AgentSphere AI
 
-Last updated: 2026-12-08 (Europe/Brussels)
+Last updated: 2026-12-08 20:50 Europe/Brussels
 
-## Current priority (mandatory)
+## Next executable task
 
-1. Boot API+UI and run `scripts/capture_screenshots.mjs` (OBJ-02/05/10 evidence).
-2. Add MCP config in Cursor and record one authorized tool call (OBJ-08).
-3. Provide personal LLM API key for one non-mock run (OBJ-06) — blocked until authorized.
-4. Restore Docker Desktop engine; `docker compose up --build` smoke test (OBJ-11).
-5. Install Helm/Terraform CLIs or document portable alternatives; validate manifests (OBJ-11).
-6. Kaggle ticket-classification evaluation (OBJ-12).
-7. Complete publishing controller dry-run matrix (OBJ-01 close-out).
+1. Complete agent builder versioning / duplicate / archive + UI execution path polish.
+2. Kaggle dataset acquisition + baseline vs agent evaluation.
+3. Install Helm CLI (optional) and finish chart install path; capture K8s screenshots.
+4. Figma authentication/import when credentials available.
+5. Publish queued commits during Brussels window via publishing controller / PR lifecycle.
 
-## Next step after context reset
+## Completed this corrective sprint
 
-Read `docs/PROJECT_STATUS.md`, `docs/audit/PROJECT_AUDIT.md`, `docs/requirements-traceability.md`, `TASKS.md`, Git status and latest pytest results. Continue highest incomplete mandatory objective with evidence.
+- Removed hardcoded supervisor findings; specialists call MCP tools + LLM.
+- Dynamic specialist routing from request text.
+- Genuine MCP stdio client; Docker live `mcp-stdio` tool calls evidenced.
+- Mutable enterprise store; changing incidents/licenses changes analysis.
+- RAG no longer returns unrelated zero-score docs; local embeddings + document API.
+- Pricing registry; Ollama live non-mock completion evidenced in Docker orchestration.
+- Compose stack verified: API 8010, UI 3010, Postgres 5433, Redis 6380 + pgvector.
+- Approval resume executes controlled action once with replay protection.
+- React Flow workflows persist and execute via backend (MCP + approval nodes).
+- Persistent conversations with owner isolation.
+- kind namespace `agentsphere` deployed; API `/health` via port-forward.
+- Terraform Azure reference modules validate successfully.
 
-## Done this audit sprint
+## Blockers requiring user intervention
 
-- Requirements traceability + full project audit + status report.
-- Approvals UI, knowledge RAG API, React Flow workflows, conversations supervisor UI.
-- Approval bypass tests, RAG tests, MCP tool tests (mcp upgraded to 1.12.4).
-- Dependabot, security workflow, PR template, CONTRIBUTING, K8s deployment manifest.
-- Screenshot capture script; MCP connection doc.
-
-## Blockers
-
-- Docker Desktop engine not available (`dockerDesktopLinuxEngine` missing).
-- Helm and Terraform CLIs not installed.
-- No external LLM API credits/keys assumed.
-- Figma account design not verified.
+- Figma authentication/import.
+- Confirm Cursor reload to pick up `.cursor/mcp.json` for live MCP tool calls from Cursor.
+- Optional: Helm CLI install if chart-based deploy is required for demos.

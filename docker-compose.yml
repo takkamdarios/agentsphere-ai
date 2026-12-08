@@ -1,12 +1,13 @@
+# Host ports chosen to avoid CyberShield (:8000) and typical frontend (:3000) conflicts.
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     environment:
       POSTGRES_DB: agentsphere
       POSTGRES_USER: agentsphere
       POSTGRES_PASSWORD: agentsphere
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -18,7 +19,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -27,34 +28,47 @@ services:
 
   api:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       APP_ENV: development
       DATABASE_URL: postgresql+asyncpg://agentsphere:agentsphere@postgres:5432/agentsphere
       DATABASE_URL_SYNC: postgresql://agentsphere:agentsphere@postgres:5432/agentsphere
       REDIS_URL: redis://redis:6379/0
-      JWT_SECRET: local-dev-only-change-me
-      LLM_PROVIDER: mock
-      APP_URL: http://localhost:3000
+      JWT_SECRET: local-dev-only-change-me-32chars-min
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.2:latest
+      APP_URL: http://localhost:3010
+      API_URL: http://localhost:8010
+      MCP_PREFER_STDIO: "true"
     ports:
-      - "8000:8000"
+      - "8010:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_URL: http://localhost:8010
     ports:
-      - "3000:3000"
+      - "3010:3000"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:

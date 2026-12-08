@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8010";
 
 export type User = {
   id: string;
@@ -179,5 +179,54 @@ export async function runWeeklyItHealth(
     body: JSON.stringify({ prompt }),
   });
   if (!response.ok) throw new Error("Orchestration failed");
+  return response.json();
+}
+
+export type WorkflowDefinition = {
+  id: string;
+  name: string;
+  description: string;
+  version: number;
+  nodes: unknown[];
+  edges: unknown[];
+  status: string;
+};
+
+export async function saveWorkflow(
+  token: string,
+  payload: {
+    name: string;
+    description?: string;
+    nodes: unknown[];
+    edges: unknown[];
+    status?: string;
+  },
+): Promise<WorkflowDefinition> {
+  const response = await fetch(`${API_URL}/api/v1/workflows`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new Error("Failed to save workflow");
+  return response.json();
+}
+
+export async function executeWorkflow(
+  token: string,
+  workflowId: string,
+  prompt: string,
+): Promise<Record<string, unknown>> {
+  const response = await fetch(`${API_URL}/api/v1/workflows/${workflowId}/execute`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ prompt, use_stdio_mcp: true }),
+  });
+  if (!response.ok) throw new Error("Workflow execution failed");
   return response.json();
 }
