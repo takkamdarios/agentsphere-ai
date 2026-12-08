@@ -1,14 +1,15 @@
+namespace: agentsphere
 replicaCount: 1
 image:
-  api: agentsphere-api:local
-  frontend: agentsphere-frontend:local
+  api: agentsphere-ai-api:latest
+  frontend: agentsphere-ai-frontend:latest
 resources:
   limits:
-    cpu: 500m
-    memory: 512Mi
+    cpu: 750m
+    memory: 768Mi
   requests:
     cpu: 100m
-    memory: 128Mi
+    memory: 256Mi
 ingress:
   enabled: false
 networkPolicy:

@@ -52,13 +52,13 @@ See [docs/architecture.md](docs/architecture.md).
 ## Quick start (local SQLite slice)
 
 ```bash
-# Backend
+# Backend (use 8010 to avoid CyberShield on :8000)
 cd backend
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
 copy ..\.env.example .env
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8010
 
 # Frontend (new terminal)
 cd frontend
@@ -66,15 +66,19 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 — demo manager: `manager@eurotrans.example` / password from `.env.example`.
+Open http://localhost:3000 (or Compose UI on http://localhost:3010) — demo manager: `manager@eurotrans.example` / password from `.env.example`.
 
 ## Docker quick-start
 
-Requires Docker Desktop running:
+Requires Docker Desktop running. Host ports: API `8010`, UI `3010`, Postgres `5433`, Redis `6380`.
 
-```bash
-docker compose up --build
+```powershell
+.\scripts\start-local.ps1
+.\scripts\status-local.ps1
+.\scripts\stop-local.ps1
 ```
+
+Or: `docker compose up --build -d`
 
 ## MCP server
 

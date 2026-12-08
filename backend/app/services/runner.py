@@ -141,8 +141,16 @@ async def execute_agent_run(
         )
         run.status = "succeeded"
         run.result_summary = result.content
-        run.estimated_tokens = result.estimated_tokens
-        run.estimated_cost_usd = result.estimated_cost_usd
+        run.estimated_tokens = result.total_tokens
+        run.estimated_cost_usd = float(result.estimated_cost_usd or 0.0)
+        events.append(
+            {
+                "type": "usage",
+                "at": datetime.now(UTC).isoformat(),
+                "summary": "Provider usage recorded",
+                "usage": result.usage_dict(),
+            }
+        )
         run.completed_at = datetime.now(UTC)
     except Exception as exc:  # noqa: BLE001 — surface failure into run record
         run.status = "failed"

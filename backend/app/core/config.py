@@ -32,7 +32,8 @@ class Settings(BaseSettings):
     demo_user_email: str = "manager@eurotrans.example"
     demo_user_password: str = "ChangeMeUser123!"
 
-    llm_provider: str = "mock"
+    # Local default prefers Ollama when available; CI should set LLM_PROVIDER=mock.
+    llm_provider: str = "ollama"
     grok_api_key: str = ""
     grok_base_url: str = "https://api.x.ai/v1"
     grok_model: str = "grok-4"
@@ -40,7 +41,7 @@ class Settings(BaseSettings):
     openai_compat_base_url: str = ""
     openai_compat_model: str = ""
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "llama3.2"
+    ollama_model: str = "llama3.2:latest"
 
     agent_max_steps: int = 20
     agent_timeout_seconds: int = 120

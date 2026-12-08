@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentsphere-enterprise": {
+      "command": "D:/Project/agentsphere-ai/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "agentsphere_mcp.server"],
+      "env": {
+        "PYTHONPATH": "D:/Project/agentsphere-ai/mcp-server/src"
+      }
+    }
+  }
+}

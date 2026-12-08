@@ -26,8 +26,9 @@ jobs:
       - name: Test
         env:
           APP_ENV: test
-          JWT_SECRET: ci-test-secret
-          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/backend
+          JWT_SECRET: ci-test-secret-with-enough-length-32b
+          LLM_PROVIDER: mock
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/backend:${{ github.workspace }}/mcp-server/src
         run: pytest -q
 
   frontend:
