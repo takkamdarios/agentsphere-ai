@@ -25,8 +25,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Segoe UI", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["\"Source Sans 3\"", "Segoe UI", "sans-serif"],
+        display: ["Fraunces", "Georgia", "serif"],
       },
       boxShadow: {
         panel: "0 10px 30px rgba(15, 23, 42, 0.06)",
