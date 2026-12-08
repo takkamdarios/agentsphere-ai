@@ -27,6 +27,7 @@ jobs:
         env:
           APP_ENV: test
           JWT_SECRET: ci-test-secret
+          PYTHONPATH: ${{ github.workspace }}
         run: pytest -q
 
   frontend:

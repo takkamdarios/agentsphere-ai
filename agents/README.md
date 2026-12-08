@@ -2,4 +2,12 @@
 
 LangGraph orchestration package for Supervisor, IT Support and Application Owner specialists.
 
-Initial seeded configurations live in the API database (`backend/app/db/seed.py`). Graph-based multi-agent execution will be added under this folder without breaking the HTTP runner.
+- `supervisor_graph.py` — weekly IT health multi-agent graph
+- Seeded agent configs also live in `backend/app/db/seed.py`
+- HTTP entrypoint: `POST /api/v1/orchestration/weekly-it-health`
+
+```bash
+cd backend
+$env:PYTHONPATH=".."
+pytest tests/test_supervisor_graph.py -q
+```
