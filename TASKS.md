@@ -4,12 +4,12 @@ Last updated: 2026-12-08 (Europe/Brussels)
 
 ## Current priority (mandatory)
 
-1. Confirm CI green on GitHub Actions (objective 1 remaining evidence).
-2. Capture running UI screenshots for dashboard/builder/timeline (objectives 2/5 evidence).
-3. Connect MCP server to Cursor and record authorized tool-call evidence (objective 8).
-4. Wire live provider run when a personal API key is available (objective 6).
-5. Approval center UI + bypass negative tests (objective 10).
-6. Start Docker Desktop; validate Compose then local Kubernetes (objective 11).
+1. Capture running UI screenshots for dashboard/builder/timeline (objectives 2/5 evidence).
+2. Connect MCP server to Cursor and record authorized tool-call evidence (objective 8).
+3. Wire live provider run when a personal API key is available (objective 6).
+4. Approval center UI + bypass negative tests (objective 10).
+5. Start Docker Desktop; validate Compose then local Kubernetes (objective 11).
+6. Finish publishing controller dry-run matrix (weekday/DST/offline) for objective 1 close-out.
 
 ## Next step after context reset
 

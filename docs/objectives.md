@@ -5,7 +5,7 @@ Gate: ≥10/12 including mandatory core objectives.
 
 | # | Objective | Mandatory | Status | Evidence |
 |---|-----------|-----------|--------|----------|
-| 1 | Public repository, README, CI and verified publishing automation | Yes | In progress | Repo live; CI workflow added; private publisher configured; first push pending |
+| 1 | Public repository, README, CI and verified publishing automation | Yes | Nearly complete | Public repo + green CI + pushes done; Task Scheduler registered; formal dry-run matrix still pending |
 | 2 | Responsive professional UI and actual Figma design | No | Partial | UI shell builds; Figma not verified |
 | 3 | Authentication and RBAC with negative tests | No | Partial | JWT/RBAC + `pytest` 4 passed (`test_auth_rbac.py`) |
 | 4 | Database migrations and application foundation running | Yes | Partial | Alembic `0001`; API `/health` ok on SQLite (2026-12-08) |
