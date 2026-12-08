@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 — 2026-12-08
+
+### Added
+
+- Requirements traceability, project audit and status reporting under `docs/`.
+- Lexical RAG knowledge search API with `kb://` citations wired into agent runs.
+- Approval center UI plus bypass-resistance API tests.
+- React Flow workflow editor and conversations supervisor runner UI.
+- MCP tool unit tests; MCP SDK bumped to 1.12.4 for FastMCP compatibility.
+- Dependabot, gitleaks/Trivy security workflow, PR template and CONTRIBUTING guide.
+- Kubernetes API Deployment/Service/NetworkPolicy scaffold.
+- Playwright screenshot capture script.
+
 ## 0.1.0 — 2026-12-08
 
 ### Added

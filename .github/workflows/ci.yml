@@ -49,6 +49,22 @@ jobs:
       - name: Build
         run: npm run build
 
+  mcp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install and test MCP tools
+        run: |
+          pip install -e .
+          pip install pytest
+          PYTHONPATH=src pytest -q
+
   containers:
     runs-on: ubuntu-latest
     steps:
